@@ -32,12 +32,8 @@ from apps.users.models import Address, User, UserRole
 
 
 # ── Caminho do JSON de seeds ─────────────────────────────────────────────────
-if Path("/app/SEEDS_TEMP").exists():
-    SEEDS_JSON = Path("/app/SEEDS_TEMP/seeds_banco.json")
-    SEEDS_IMOVEIS_DIR = Path("/app/SEEDS_TEMP/SEEDS/imoveis")
-else:
-    SEEDS_JSON = Path(settings.BASE_DIR).parents[2] / "SEEDS" / "seeds_banco.json"
-    SEEDS_IMOVEIS_DIR = Path(settings.BASE_DIR).parents[2] / "SEEDS" / "SEEDS" / "imoveis"
+SEEDS_JSON = Path(settings.BASE_DIR) / "SEEDS" / "seeds_banco.json"
+SEEDS_IMOVEIS_DIR = Path(settings.BASE_DIR) / "SEEDS" / "SEEDS" / "imoveis"
 
 
 class Command(BaseCommand):
