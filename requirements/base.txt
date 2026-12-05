@@ -1,0 +1,44 @@
+# ─── Django Core
+Django==5.1.4
+djangorestframework==3.15.2
+djangorestframework-simplejwt==5.3.1
+django-cors-headers==4.6.0
+django-filter==24.3
+python-decouple==3.8
+
+# ─── Banco de Dados
+psycopg2-binary==2.9.10
+django-extensions==3.2.3
+
+# ─── GeoDjango (PostGIS)
+# GDAL e GEOS instalados via Docker (Dockerfile) ou no SO:
+# Ubuntu: apt-get install gdal-bin python3-gdal libgeos-dev libproj-dev
+
+# ─── Autenticação Social
+django-allauth==64.2.1
+dj-rest-auth==6.0.0
+requests==2.32.3
+
+# ─── Upload e Armazenamento de Mídia
+Pillow==10.4.0
+python-magic==0.4.27       # Validação de MIME real
+
+# ─── Full-Text Search
+django-watson==1.6.3
+
+# ─── Documentação API
+drf-spectacular==0.27.2
+
+# ─── Rate Limiting
+django-ratelimit==4.1.0
+
+# ─── Logs Estruturados
+django-structlog==8.1.0
+structlog==24.4.0
+
+# ─── Validação e Segurança
+bcrypt==4.2.0
+cryptography==43.0.3
+
+# ─── Utilitários
+Faker==30.0.0              # Dados de teste
