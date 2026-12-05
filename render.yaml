@@ -1,0 +1,78 @@
+services:
+  - type: web
+    name: aluguel360-backend
+    env: docker
+    dockerfilePath: ./Dockerfile.production
+    region: oregon
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.production
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "https://aluguel360-backend.onrender.com"
+      - key: CORS_ALLOWED_ORIGINS
+        value: "https://aluguel360-backend.onrender.com"
+      - key: DB_NAME
+        fromDatabase:
+          name: aluguel360-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: aluguel360-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: aluguel360-db
+          property: password
+      - key: DB_HOST
+        fromDatabase:
+          name: aluguel360-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: aluguel360-db
+          property: port
+      - key: DB_SSLMODE
+        value: require
+      - key: LOG_LEVEL
+        value: INFO
+      - key: SMTP_HOST
+        value: smtp.sendgrid.net
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        value: placeholder
+      - key: SMTP_PASS
+        value: placeholder
+      - key: EMAIL_FROM
+        value: noreply@aluguel360.com.br
+      - key: OTP_EXPIRY_MINUTES
+        value: "10"
+      - key: OTP_MAX_ATTEMPTS
+        value: "3"
+      - key: MAX_PHOTO_MB
+        value: "10"
+      - key: MAX_VIDEO_MB
+        value: "100"
+      - key: MAX_PHOTOS_PER_USER
+        value: "50"
+      - key: MAX_VIDEOS_PER_USER
+        value: "5"
+      - key: FIREBASE_CREDENTIALS_PATH
+        value: firebase_credentials.json
+
+databases:
+  - name: aluguel360-db
+    databaseName: aluguel360
+    user: aluguel360
+    region: oregon
+    plan: free
