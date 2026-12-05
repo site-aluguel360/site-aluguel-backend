@@ -53,14 +53,19 @@ class MediaViewSet(viewsets.ModelViewSet):
         try:
             stored = storage.save(uploaded, user_id=str(request.user.id), media_type=tipo)
         except Exception as exc:
-            return Response({'error': f'Não foi possível armazenar a mídia localmente: {exc}'}, status=status.HTTP_502_BAD_GATEWAY)
-        media = Media.objects.create(user=request.user, tipo=tipo, property_id=request.data.get('property') or None,
-            listing_id=request.data.get('listing') or None, url=stored.url, public_id=stored.public_id,
-            nome=request.data.get('nome', uploaded.name), tamanho_mb=size_mb, formato=mime)
-        if getattr(settings, 'MEDIA_STORAGE_BACKEND', 'local') == 'local':
-            media.thumbnail_url = stored.url
-            media.url_optimized = stored.url
-            media.save(update_fields=['thumbnail_url', 'url_optimized'])
+            return Response({'error': f'Não foi possível armazenar a mídia: {exc}'}, status=status.HTTP_502_BAD_GATEWAY)
+        media = Media.objects.create(
+            user=request.user, tipo=tipo,
+            property_id=request.data.get('property') or None,
+            listing_id=request.data.get('listing') or None,
+            url=stored.url,
+            url_optimized=stored.url_optimized or stored.url,
+            thumbnail_url=stored.thumbnail_url or stored.url,
+            public_id=stored.public_id,
+            nome=request.data.get('nome', uploaded.name),
+            tamanho_mb=size_mb,
+            formato=mime,
+        )
         try:
             generate_thumbnail(str(media.id))
         except Exception:

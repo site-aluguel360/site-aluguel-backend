@@ -138,10 +138,16 @@ CACHES = {
 # Para reativar: instalar celery, redis, django-redis e adicionar os containers no docker-compose
 
 # ── Media storage
-# Local storage is the only active backend in this codebase.
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
-MEDIA_STORAGE_BACKEND = 'local'
+MEDIA_STORAGE_BACKEND = config('MEDIA_STORAGE_BACKEND', default='local')
+
+# Cloudinary — ativo quando MEDIA_STORAGE_BACKEND=cloudinary
+# Configurado via CLOUDINARY_URL=cloudinary://api_key:api_secret@cloud_name
+CLOUDINARY_URL = config('CLOUDINARY_URL', default='')
+if CLOUDINARY_URL:
+    import cloudinary
+    cloudinary.config(cloudinary_url=CLOUDINARY_URL)
 
 # ── Email
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'

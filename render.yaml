@@ -69,6 +69,10 @@ services:
         value: "5"
       - key: FIREBASE_CREDENTIALS_PATH
         value: firebase_credentials.json
+      - key: MEDIA_STORAGE_BACKEND
+        value: cloudinary
+      - key: CLOUDINARY_URL
+        sync: false
 
 databases:
   - name: aluguel360-db
